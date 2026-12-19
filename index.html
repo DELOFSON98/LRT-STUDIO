@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="el" data-type="service">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="LRT STUDIO — στούντιο ηχογράφησης, μείξης και mastering. Κλείσε ραντεβού online.">
+<title>LRT STUDIO — Ηχογράφηση, Μείξη &amp; Mastering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg:#000000; --bg-2:#0D0D0D; --text:#FFFFFF; --muted:#8E8E93;
+    --accent:#573DD9; --accent-2:#6C50E8;
+    --border:rgba(255,255,255,.14); --glow:rgba(87,61,217,.4);
+  }
+  html{ scroll-behavior:smooth; scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+  *{ box-sizing:inherit; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); overflow-x:hidden;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:60; background:var(--bg); }
+  h1,h2,h3{ margin:0; font-weight:700; letter-spacing:-.02em; }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .site-header{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding-top:env(safe-area-inset-top,0px);
+  }
+  .site-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand img{ height:34px; width:auto; }
+  .brand span{ font-size:.78rem; font-weight:600; letter-spacing:.22em; color:var(--muted); }
+  .site-nav{ display:flex; align-items:center; gap:24px; }
+  .site-nav a.plain{ font-size:.92rem; color:var(--muted); transition:color .15s ease; }
+  .site-nav a.plain:hover{ color:var(--text); }
+  .pill{
+    font-weight:600; font-size:.88rem; color:#fff; background:var(--accent); border:none;
+    border-radius:999px; padding:9px 20px; cursor:pointer; text-decoration:none; display:inline-block;
+    transition:transform .15s ease, box-shadow .2s ease, background .15s ease;
+  }
+  .pill:hover{ background:var(--accent-2); transform:translateY(-1px); box-shadow:0 6px 20px var(--glow); }
+  .pill:active{ transform:translateY(0); }
+  .pill.ghost{ background:transparent; color:var(--text); border:1px solid var(--border); }
+  .pill.ghost:hover{ border-color:var(--accent); color:var(--accent-2); }
+
+  section{ padding:72px 0; }
+  .hero{ padding-top:76px; padding-bottom:64px; text-align:center; }
+  .hero-inner{ opacity:0; transform:translateY(14px); animation:reveal .7s cubic-bezier(.2,.7,.2,1) .05s forwards; }
+  @keyframes reveal{ to{ opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion: reduce){ .hero-inner{ animation:none; opacity:1; transform:none; } }
+  .hero-logo{ height:80px; width:auto; margin:0 auto 14px; }
+  .hero-sub{ font-size:.78rem; font-weight:600; letter-spacing:.3em; color:var(--muted); margin:0 0 28px; }
+  .hero p.lede{ color:var(--muted); font-size:1.12rem; max-width:38ch; margin:0 auto 32px; }
+  .hero-actions{ display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; }
+
+  .section-head{ text-align:center; max-width:50ch; margin:0 auto 44px; }
+  h2{ font-size:clamp(1.6rem,3vw,2.1rem); }
+  .section-intro{ color:var(--muted); margin:12px 0 0; font-size:1rem; }
+
+  .price-list{ display:flex; flex-direction:column; border-top:1px solid var(--border); }
+  .price-row{ padding:26px 4px; border-bottom:1px solid var(--border); }
+  .price-row h3{ font-size:1.05rem; margin-bottom:12px; }
+  .price-row .amount{ font-weight:800; color:var(--accent-2); font-size:1.3rem; }
+  .tiers{ display:flex; flex-wrap:wrap; gap:10px 22px; }
+  .tiers span{ color:var(--muted); font-size:.95rem; }
+  .tiers b{ color:var(--accent-2); font-weight:700; }
+  .price-row p{ margin:10px 0 0; color:var(--muted); font-size:.92rem; max-width:60ch; }
+
+  .booking-box{ max-width:600px; margin:0 auto; background:var(--bg-2); border:1px solid var(--border); border-radius:16px; padding:34px; }
+  form{ display:grid; gap:16px; }
+  .field{ display:grid; gap:6px; }
+  .field.two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label{ font-size:.82rem; color:var(--muted); font-weight:500; }
+  input,select,textarea{
+    font:inherit; color:var(--text); background:#131313; border:1px solid var(--border);
+    border-radius:10px; padding:12px 14px; width:100%;
+  }
+  input::placeholder, textarea::placeholder{ color:#6b6b6f; }
+  input:focus,select:focus,textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--glow); }
+  textarea{ resize:vertical; min-height:88px; }
+  .submit-btn{
+    font-weight:600; font-size:1rem; background:var(--accent); color:#fff; border:none;
+    border-radius:999px; padding:14px 22px; cursor:pointer; justify-self:start;
+    transition:transform .15s ease, box-shadow .2s ease, background .15s ease;
+  }
+  .submit-btn:hover{ background:var(--accent-2); transform:translateY(-1px); box-shadow:0 6px 22px var(--glow); }
+  .form-note{ font-size:.85rem; color:var(--muted); }
+  .confirm{ display:none; margin-top:2px; padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:#131313; font-size:.92rem; }
+  .confirm.show{ display:block; }
+
+  footer{ padding:36px 0 44px; text-align:center; color:var(--muted); font-size:.88rem; border-top:1px solid var(--border); }
+  footer .brand{ justify-content:center; margin-bottom:10px; }
+  footer a{ color:var(--accent-2); text-decoration:none; }
+  footer a:hover{ text-decoration:underline; }
+
+  @media (max-width:720px){
+    .field.two{ grid-template-columns:1fr; }
+    .site-nav a.plain{ display:none; }
+    .booking-box{ padding:24px; }
+  }
+  @media (max-width:420px){ .wrap{ padding:0 18px; } section{ padding:52px 0; } .hero{ padding-top:56px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><img src="lrt-logo.png" alt="LRT"><span>STUDIO</span></div>
+    <nav class="site-nav">
+      <a href="#pricing" class="plain">Τιμές</a>
+      <a href="#booking" class="plain">Κράτηση</a>
+      <a href="#booking" class="pill">Κλείσε ραντεβού</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <img class="hero-logo" src="lrt-logo.png" alt="LRT">
+        <p class="hero-sub">STUDIO</p>
+        <p class="lede">Ηχογράφηση, μείξη και mastering σε ήσυχο, επαγγελματικό χώρο. Κλείσε ραντεβού σε λίγα δευτερόλεπτα.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="pill">Κλείσε ραντεβού</a>
+          <a href="#pricing" class="pill ghost">Δες τις τιμές</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Τιμές</h2>
+        <p class="section-intro">Καθαρές τιμές, χωρίς κρυφά κόστη.</p>
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <h3>Ηχογράφηση</h3>
+          <div class="tiers">
+            <span>1 ώρα — <b>15€</b></span>
+            <span>2 ώρες — <b>30€</b></span>
+            <span>3 ώρες — <b>40€</b></span>
+          </div>
+        </div>
+        <div class="price-row">
+          <h3>Μείξη (Mix)</h3><span class="amount">30€</span>
+        </div>
+        <div class="price-row">
+          <h3>Mastering (Master)</h3><span class="amount">15€</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Κράτηση</h2>
+        <p class="section-intro">Βάλε τα στοιχεία σου. Σου απαντάμε για να κλειδώσουμε την ώρα.</p>
+      </div>
+      <div class="booking-box">
+        <form id="booking-form" action="https://script.google.com/macros/s/AKfycbxYxRVsBYscy5ONmQwz_JSvMVX6v5gPcDr1PLnKCtEJ7UPEL1k7S7y2wKuQDaGcCN5V/exec" method="POST" target="booking-frame" novalidate>
+          <div class="field two">
+            <div class="field"><label for="name">Όνομα</label><input id="name" name="name" type="text" required></div>
+            <div class="field"><label for="contact">Email ή τηλέφωνο</label><input id="contact" name="contact" type="text" required></div>
+          </div>
+          <div class="field">
+            <label for="service">Υπηρεσία</label>
+            <select id="service" name="service" required>
+              <option>Ηχογράφηση – 1 ώρα</option>
+              <option>Ηχογράφηση – 2 ώρες</option>
+              <option>Ηχογράφηση – 3 ώρες</option>
+              <option>Μείξη</option>
+              <option>Mastering</option>
+            </select>
+          </div>
+          <div class="field two">
+            <div class="field"><label for="date">Προτιμώμενη ημερομηνία</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="time">Προτιμώμενη ώρα</label><input id="time" name="time" type="time" required></div>
+          </div>
+          <div class="field">
+            <label for="message">Μήνυμα (προαιρετικό)</label>
+            <textarea id="message" name="message" placeholder="Λίγα λόγια για το κομμάτι, ιδιαιτερότητες..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Στείλε αίτημα</button>
+          <p class="form-note">Μετά την αποστολή θα σου απαντήσουμε για να επιβεβαιώσουμε την ώρα.</p>
+          <div class="confirm" id="confirm-msg">Το email σου άνοιξε με τα στοιχεία της κράτησης. Στείλ' το για να ολοκληρωθεί το αίτημα.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="lrt-logo.png" alt="LRT" style="height:26px;"><span>STUDIO</span></div>
+    <span>© 2026 LRT STUDIO · <a href="mailto:landhs.lrt@gmail.com">landhs.lrt@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var form = document.getElementById('booking-form');
+    var frame = document.getElementById('booking-frame');
+    var confirmMsg = document.getElementById('confirm-msg');
+    var btn = form.querySelector('.submit-btn');
+    var submitted = false;
+
+    form.addEventListener('submit', function(e){
+      if(!form.checkValidity()){ e.preventDefault(); form.reportValidity(); return; }
+      submitted = true;
+      btn.disabled = true;
+      btn.textContent = 'Αποστολή...';
+    });
+
+    frame.addEventListener('load', function(){
+      if(!submitted) return;
+      submitted = false;
+      btn.disabled = false;
+      btn.textContent = 'Στείλε αίτημα';
+      confirmMsg.textContent = 'Η κράτησή σου καταχωρήθηκε. Θα σου απαντήσουμε για να επιβεβαιώσουμε την ώρα.';
+      confirmMsg.classList.add('show');
+      form.reset();
+    });
+  })();
+</script>
+<iframe name="booking-frame" id="booking-frame" title="booking" style="width:0;height:0;border:0" aria-hidden="true"></iframe>
+</body>
+</html>
